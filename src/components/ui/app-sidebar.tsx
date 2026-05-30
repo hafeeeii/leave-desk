@@ -1,47 +1,43 @@
 "use client"
 
 import {
-    CalendarDays,
-    ClipboardList,
-    Command,
-    FileText,
-    LayoutDashboard,
-    Settings,
-    Users
+  CalendarCheck2,
+  CalendarDays,
+  ClipboardList,
+  LayoutDashboard,
+  Settings,
+  Users,
 } from "lucide-react"
 import * as React from "react"
 
 import { NavMain } from "@/components/ui/nav-main"
-// import { NavProjects } from "@/components/ui/nav-projects"
-// import { NavSecondary } from "@/components/ui/nav-secondary"
 import { NavUser } from "@/components/ui/nav-user"
 import {
-    Sidebar,
-    SidebarContent,
-    SidebarFooter,
-    SidebarHeader,
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
 } from "@/components/ui/sidebar"
-
 
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: "Hafis K",
+    email: "hafis.k@leadrat.com",
+    avatar: "",
   },
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "/dashboard",
       icon: LayoutDashboard,
       isActive: true,
       items: [],
     },
     {
-      title: "Employee",
+      title: "Employees",
       url: "#",
       icon: Users,
       items: [],
@@ -51,16 +47,8 @@ const data = {
       url: "#",
       icon: ClipboardList,
       items: [
-        {
-          title: "Apply Leave",
-          url: "#",
-          icon: FileText,
-        },
-        {
-          title: "Leave Requests",
-          url: "#",
-          icon: ClipboardList,
-        },
+        { title: "Apply Leave", url: "#" },
+        { title: "Leave Requests", url: "#" },
       ],
     },
     {
@@ -76,34 +64,35 @@ const data = {
       items: [],
     },
   ],
-};
+}
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar variant="inset" {...props}>
-      <SidebarHeader>
+      <SidebarHeader className="border-b px-3 py-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              <a href="#">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <Command className="size-4" />
-                </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">Acme Inc</span>
-                  <span className="truncate text-xs">Enterprise</span>
-                </div>
-              </a>
+            <SidebarMenuButton
+              size="lg"
+              className="cursor-default hover:bg-transparent active:bg-transparent"
+            >
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <CalendarCheck2 className="size-4" />
+              </div>
+              <div className="leading-tight">
+                <p className="text-sm font-semibold">Leave Desk</p>
+                <p className="text-xs text-muted-foreground">Team Management</p>
+              </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
+
       <SidebarContent>
         <NavMain items={data.navMain} />
-        {/* <NavProjects projects={data.projects} /> */}
-        {/* <NavSecondary items={data.navSecondary} className="mt-auto" /> */}
       </SidebarContent>
-      <SidebarFooter>
+
+      <SidebarFooter className="border-t">
         <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>
